@@ -1,0 +1,17 @@
+# @package _global_
+defaults:
+  - override /model: mamba
+  - override /data: wikitext
+  - override /trainer: base
+  - override /optimizer: adamw
+
+experiment_name: "mamba_lm_d512_L6"
+seed: 42
+
+model:
+  d_model: 512
+  n_layers: 6
+
+trainer:
+  num_epochs: 20
+  mixed_precision: "bf16"

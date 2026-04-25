@@ -1,0 +1,9 @@
+name: "wikitext"
+hf_dataset: "wikitext"
+hf_config: "wikitext-103-raw-v1"
+tokenizer: "gpt2"
+seq_len: 1024
+batch_size: 8
+eval_batch_size: 16
+num_workers: 4
+pin_memory: true

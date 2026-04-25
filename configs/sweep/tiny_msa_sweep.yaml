@@ -1,0 +1,49 @@
+# @package _global_
+defaults:
+  - override /model: tiny_msa
+  - override /data: msa_translation
+  - override /trainer: base
+  - override /optimizer: adamw
+
+experiment_name: "tiny_msa_sweep"
+
+sweep:
+  n_trials: 30
+  metric: "val_loss"
+  direction: "minimize"
+  study_name: "tiny_msa_sweep"
+  storage: null                  # e.g. "sqlite:///sweep.db" for persistence
+  max_epochs_per_trial: 20      # keep trials short
+
+  search_space:
+    optimizer.lr:
+      type: "loguniform"
+      low: 1.0e-5
+      high: 1.0e-3
+
+    model.d_model:
+      type: "categorical"
+      choices: [512, 1024]
+
+    model.n_layers:
+      type: "categorical"
+      choices: [4, 6, 8]
+
+    model.dropout:
+      type: "uniform"
+      low: 0.0
+      high: 0.3
+
+    trainer.gradient_accumulation_steps:
+      type: "categorical"
+      choices: [1, 2, 4]
+
+    model.tf_start:
+      type: "uniform"
+      low: 0.7
+      high: 1.0
+
+    model.label_smoothing:
+      type: "uniform"
+      low: 0.0
+      high: 0.2

@@ -1,0 +1,16 @@
+defaults:
+  - model: transformer
+  - data: wikitext
+  - trainer: base
+  - optimizer: adamw
+  - _self_
+
+experiment_name: "transformer_wikitext_baseline"
+project_name: "arch_comparison"
+seed: 42
+output_dir: "outputs/${experiment_name}"
+
+# Optional WandB settings
+wandb:
+  tags: []
+  entity: null  # set to your wandb entity/username

@@ -1,0 +1,12 @@
+# Single-GPU baseline trainer
+strategy: "no"           # no = single process; ddp, fsdp for multi-GPU
+mixed_precision: "no"    # no | fp16 | bf16
+gradient_accumulation_steps: 1
+max_grad_norm: 1.0
+num_epochs: 10
+log_with: "tensorboard"  # tensorboard | wandb | all
+log_every_n_steps: 50
+
+scheduler:
+  name: "cosine"
+  warmup_steps: 200

@@ -1,0 +1,12 @@
+# Multi-GPU DDP (launch via torchrun or accelerate launch)
+strategy: "ddp"
+mixed_precision: "bf16"
+gradient_accumulation_steps: 2
+max_grad_norm: 1.0
+num_epochs: 10
+log_with: "wandb"
+log_every_n_steps: 50
+
+scheduler:
+  name: "cosine"
+  warmup_steps: 500

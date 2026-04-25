@@ -1,0 +1,17 @@
+name: "tiny_msa"
+
+# Model architecture (matches TinyMSA_DDTree_MT/configs/optimized_config.yaml)
+tgt_vocab_size: 2110
+d_model: 1024
+n_heads: 16
+d_ff: 4096
+n_layers: 8
+dropout: 0.1
+max_seq_len: 256
+
+# Teacher forcing decay: tf_ratio = max(tf_end, tf_start - (tf_start-tf_end)*progress^0.5)
+tf_start: 0.9
+tf_end: 0.3
+
+# Loss
+label_smoothing: 0.1

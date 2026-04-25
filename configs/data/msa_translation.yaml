@@ -1,0 +1,15 @@
+name: "msa_translation"
+
+# Paths — adjust to your actual data location
+train_file:     "D:/pythonProject/ResearchTraining/TinyMSA_DDTree_MT/data/train.json"
+val_file:       "D:/pythonProject/ResearchTraining/TinyMSA_DDTree_MT/data/val.json"
+src_vocab_file: "D:/pythonProject/ResearchTraining/TinyMSA_DDTree_MT/data/src_vocab.json"
+tgt_vocab_file: "D:/pythonProject/ResearchTraining/TinyMSA_DDTree_MT/data/tgt_vocab.json"
+
+max_seq_len: 256
+max_docs: 4
+
+batch_size: 64
+eval_batch_size: 128
+num_workers: 4
+pin_memory: true

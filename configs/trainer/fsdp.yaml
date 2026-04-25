@@ -1,0 +1,19 @@
+# Fully Sharded Data Parallel — for large models that don't fit on one GPU
+# Requires accelerate config with fsdp enabled, or set env vars:
+#   ACCELERATE_USE_FSDP=true
+strategy: "fsdp"
+mixed_precision: "bf16"
+gradient_accumulation_steps: 4
+max_grad_norm: 1.0
+num_epochs: 10
+log_with: "wandb"
+log_every_n_steps: 50
+
+fsdp:
+  sharding_strategy: "FULL_SHARD"   # FULL_SHARD | SHARD_GRAD_OP | NO_SHARD
+  auto_wrap_policy: "transformer_based_wrap"
+  min_num_params: 1_000_000
+
+scheduler:
+  name: "cosine"
+  warmup_steps: 1000
